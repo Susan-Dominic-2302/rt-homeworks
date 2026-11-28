@@ -1,8 +1,8 @@
 #### Rol Aplicate Java:
-1. ###### Task proceseaza datele de la RabbitQm [periodic pentru **linii**](secret 1)
+1. ###### Task proceseaza datele de la RabbitQm [periodic pentru **linii**]()
    1. preia toate **linile** curente precum pozitiile lor
    2. dupa care le inregistreaza sau le face update intro structura de date asigurand excluderea mutuala (<span style="color: green;">**ConcurrentHashMap**</span>)
-2. ###### Task proceseaza datele de la RabbitQm [periodic pentru **stati**](secret 2[:)
+2. ###### Task proceseaza datele de la RabbitQm [periodic pentru **stati**]()
     1. preia toate **statile** curente precum pozitiile lor
     2. dupa care le inregistreaza sau le face update intro structura de date asigurand excluderea mutuala (<span style="color: green;">**ConcurrentHashMap**</span>)
 3. ###### Proceseaza interfata:
