@@ -41,7 +41,7 @@ public class MessageProcessor implements Runnable {
                 dashboard.actualizare(kind,mesaj);
                 //   - alarmele și confirmările se afișează imediat în consolă
                 //   - un mesaj greșit (format invalid) nu trebuie să oprească thread-ul
-                if(kind.equals("STATUS")){
+                if(kind.equals("status")){
                     System.out.print("\nStatus: "+mesaj+"\n");
                 }
             }
