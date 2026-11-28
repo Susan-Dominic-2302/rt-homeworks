@@ -13,6 +13,6 @@
    1. verifica periodic `cerere`
    2. daca `cerere == true` atunci trimiti spre MQTT periodic distanta
    3. altfel `cerere == false` rulezi in gol
-5. ###### Executa [sporadic]() daca apare o comanda de incetare a trimiterii distantei pe MQTT prin setarea `cerere = false` si reseteaza `distanta = Double.MAX_VALUE`
+5. ###### Executa [sporadic ]()daca apare o comanda de incetare a trimiterii distantei pe MQTT prin setarea `cerere = false` si reseteaza `distanta = Double.MAX_VALUE`
 
 
