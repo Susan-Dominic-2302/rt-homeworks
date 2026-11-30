@@ -1,0 +1,2272 @@
+{
+  "agency_id" : 2,
+  "lines" : [ {
+    "route_id" : 1,
+    "line" : "1",
+    "name" : "Str. Bucium - P-ta 1 Mai",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "1_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța 1 Mai"
+    }, {
+      "trip_id" : "1_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 2,
+    "line" : "100",
+    "name" : "P-ta Garii - B-dul Muncii",
+    "type" : "tramvai",
+    "directions" : [ {
+      "trip_id" : "2_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Tram CUG"
+    }, {
+      "trip_id" : "2_1",
+      "direction_id" : 1,
+      "headsign" : "P-ta Garii Noi"
+    } ]
+  }, {
+    "route_id" : 3,
+    "line" : "101",
+    "name" : "Str. Bucium - P-ta Garii",
+    "type" : "tramvai",
+    "directions" : [ {
+      "trip_id" : "3_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta Garii Nord"
+    }, {
+      "trip_id" : "3_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 4,
+    "line" : "102",
+    "name" : "Str. Bucium - B-dul Muncii",
+    "type" : "tramvai",
+    "directions" : [ {
+      "trip_id" : "4_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Tram CUG"
+    }, {
+      "trip_id" : "4_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 5,
+    "line" : "102L",
+    "name" : "Str. Bucium - DEPOU",
+    "type" : "tramvai",
+    "directions" : [ {
+      "trip_id" : "5_0",
+      "direction_id" : 0,
+      "headsign" : "DEPOU Vest"
+    }, {
+      "trip_id" : "5_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 6,
+    "line" : "19",
+    "name" : "P-ta M. Viteazul - Str. E. Quinet",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "6_0",
+      "direction_id" : 0,
+      "headsign" : "E.Quinet Sud"
+    }, {
+      "trip_id" : "6_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Sud"
+    } ]
+  }, {
+    "route_id" : 7,
+    "line" : "20",
+    "name" : "Col. Borhanci - str. Posada",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "7_0",
+      "direction_id" : 0,
+      "headsign" : "Posada"
+    }, {
+      "trip_id" : "7_1",
+      "direction_id" : 1,
+      "headsign" : "Biserica Borhanci Vest"
+    } ]
+  }, {
+    "route_id" : 8,
+    "line" : "21",
+    "name" : "P-ta M. Viteazul - Cart. Buna Ziua",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "8_0",
+      "direction_id" : 0,
+      "headsign" : "Dacia Service Sosire"
+    }, {
+      "trip_id" : "8_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Vest"
+    } ]
+  }, {
+    "route_id" : 9,
+    "line" : "22",
+    "name" : "P-ta Garii - Str. I. Moldovan",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "9_0",
+      "direction_id" : 0,
+      "headsign" : "Boli Infecțioase Sosire"
+    }, {
+      "trip_id" : "9_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța Gării Sosire"
+    } ]
+  }, {
+    "route_id" : 10,
+    "line" : "23",
+    "name" : "P-ta M. Viteazul - C.U.G",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "10_0",
+      "direction_id" : 0,
+      "headsign" : "ERS CUG Sud"
+    }, {
+      "trip_id" : "10_1",
+      "direction_id" : 1,
+      "headsign" : "I.P. Voitești"
+    } ]
+  }, {
+    "route_id" : 12,
+    "line" : "24",
+    "name" : "Str. Unirii - Str. Bucium",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "12_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Bucium"
+    }, {
+      "trip_id" : "12_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Unirii"
+    } ]
+  }, {
+    "route_id" : 13,
+    "line" : "24B",
+    "name" : "Str. Unirii - Vivo Center",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "13_0",
+      "direction_id" : 0,
+      "headsign" : "VIVO Sosire"
+    }, {
+      "trip_id" : "13_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Unirii"
+    } ]
+  }, {
+    "route_id" : 14,
+    "line" : "25",
+    "name" : "Str. Bucium - Str. Unirii",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "14_0",
+      "direction_id" : 0,
+      "headsign" : "Snagov Nord"
+    }, {
+      "trip_id" : "14_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Clabucet"
+    } ]
+  }, {
+    "route_id" : 15,
+    "line" : "25N",
+    "name" : "Str. Bucium - Str. Unirii",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "15_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Unirii"
+    }, {
+      "trip_id" : "15_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 16,
+    "line" : "26",
+    "name" : "Cart. Grigorescu - B-dul Muncii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "16_0",
+      "direction_id" : 0,
+      "headsign" : "ERS CUG S."
+    }, {
+      "trip_id" : "16_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 17,
+    "line" : "26L",
+    "name" : "Cart. Grigorescu - Str. Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "17_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    }, {
+      "trip_id" : "17_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 18,
+    "line" : "27",
+    "name" : "Cart. Grigorescu - P-ta Garii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "18_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța Gării Sosire"
+    }, {
+      "trip_id" : "18_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 19,
+    "line" : "28",
+    "name" : "Cart. Grigorescu - P-ta M. Viteazul",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "19_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța M.Viteazu Sosire"
+    }, {
+      "trip_id" : "19_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 20,
+    "line" : "28B",
+    "name" : "Polus Center - P-ta M. Viteazul",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "20_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța M.Viteazu Sosire"
+    }, {
+      "trip_id" : "20_1",
+      "direction_id" : 1,
+      "headsign" : "VIVO Sosire"
+    } ]
+  }, {
+    "route_id" : 21,
+    "line" : "29",
+    "name" : "Roata Faget - Str. Henri Barbusse",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "21_0",
+      "direction_id" : 0,
+      "headsign" : "Henri Barbusse Sosire"
+    }, {
+      "trip_id" : "21_1",
+      "direction_id" : 1,
+      "headsign" : "Roata Faget Sosire"
+    } ]
+  }, {
+    "route_id" : 22,
+    "line" : "3",
+    "name" : "Str. Unirii - P-ta Garii",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "22_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta Garii Sos"
+    }, {
+      "trip_id" : "22_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Unirii"
+    } ]
+  }, {
+    "route_id" : 23,
+    "line" : "30",
+    "name" : "Cart. Grigorescu - Str. Aurel Vlaicu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "23_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. IRA"
+    }, {
+      "trip_id" : "23_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 24,
+    "line" : "31",
+    "name" : "P-ta M. Viteazul - Calea Baciului",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "24_0",
+      "direction_id" : 0,
+      "headsign" : "Napolact Sos"
+    }, {
+      "trip_id" : "24_1",
+      "direction_id" : 1,
+      "headsign" : "Piața Mihai Viteazul Est Sosire"
+    } ]
+  }, {
+    "route_id" : 25,
+    "line" : "32",
+    "name" : "Str. C. Brancusi - P-ta M. Viteazul",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "25_0",
+      "direction_id" : 0,
+      "headsign" : "PMV 2 Sos"
+    }, {
+      "trip_id" : "25_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Alverna"
+    } ]
+  }, {
+    "route_id" : 26,
+    "line" : "32B",
+    "name" : "Str. C. Brancusi - P-ta Garii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "26_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta Garii Sos"
+    }, {
+      "trip_id" : "26_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Alverna"
+    } ]
+  }, {
+    "route_id" : 27,
+    "line" : "33",
+    "name" : "Aleea Baisoara - P-ta M. Viteazul",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "27_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta M. Viteazul Vest"
+    }, {
+      "trip_id" : "27_1",
+      "direction_id" : 1,
+      "headsign" : "Baisoara Sos"
+    } ]
+  }, {
+    "route_id" : 28,
+    "line" : "34",
+    "name" : "Aleea Baisoara - P-ta Garii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "28_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța Gării Sosire"
+    }, {
+      "trip_id" : "28_1",
+      "direction_id" : 1,
+      "headsign" : "Băișoara Sosire"
+    } ]
+  }, {
+    "route_id" : 29,
+    "line" : "35",
+    "name" : "Cart. Zorilor - P-ta Garii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "29_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta Garii Sos"
+    }, {
+      "trip_id" : "29_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Zorilor"
+    } ]
+  }, {
+    "route_id" : 30,
+    "line" : "36B",
+    "name" : "P-ta M. Viteazul - Str.Dumitru Georgescu-Kiriac",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "30_0",
+      "direction_id" : 0,
+      "headsign" : "Kiriak"
+    }, {
+      "trip_id" : "30_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Vest"
+    } ]
+  }, {
+    "route_id" : 31,
+    "line" : "36L",
+    "name" : "P-ta M. Viteazul - Str. Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "31_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    }, {
+      "trip_id" : "31_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Vest"
+    } ]
+  }, {
+    "route_id" : 32,
+    "line" : "37",
+    "name" : "P-ta M. Viteazul - Str. Romulus Vuia",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "32_0",
+      "direction_id" : 0,
+      "headsign" : "Tetarom Vest"
+    }, {
+      "trip_id" : "32_1",
+      "direction_id" : 1,
+      "headsign" : "Piața Mihai Viteazul Est Sosire"
+    } ]
+  }, {
+    "route_id" : 33,
+    "line" : "38",
+    "name" : "P-ta M. Viteazul - Str. Vanatorului",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "33_0",
+      "direction_id" : 0,
+      "headsign" : "Vanatorului Sos."
+    }, {
+      "trip_id" : "33_1",
+      "direction_id" : 1,
+      "headsign" : "Piața Mihai Viteazul Est Sosire"
+    } ]
+  }, {
+    "route_id" : 34,
+    "line" : "39",
+    "name" : "P-ta M. Viteazul - Valea Chintaului",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "34_0",
+      "direction_id" : 0,
+      "headsign" : "Valea Chintăului"
+    }, {
+      "trip_id" : "34_1",
+      "direction_id" : 1,
+      "headsign" : "Piața Mihai Viteazul Est Sosire"
+    } ]
+  }, {
+    "route_id" : 35,
+    "line" : "39L",
+    "name" : "P-ta M. Viteazul - Catun",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "35_0",
+      "direction_id" : 0,
+      "headsign" : "Cătun Vest"
+    }, {
+      "trip_id" : "35_1",
+      "direction_id" : 1,
+      "headsign" : "Piața Mihai Viteazul Est Sosire"
+    } ]
+  }, {
+    "route_id" : 36,
+    "line" : "4",
+    "name" : "Str. Aurel Vlaicu - P-ta Garii",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "36_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta Garii Sos"
+    }, {
+      "trip_id" : "36_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. IRA"
+    } ]
+  }, {
+    "route_id" : 37,
+    "line" : "40",
+    "name" : "P-ta Stefan cel Mare - Colonia Faget",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "37_0",
+      "direction_id" : 0,
+      "headsign" : "Vila Tusa Sosire"
+    }, {
+      "trip_id" : "37_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 38,
+    "line" : "40S",
+    "name" : "P-ta Stefan cel Mare - Calea Turzii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "38_0",
+      "direction_id" : 0,
+      "headsign" : "Dacia Service Sosire"
+    }, {
+      "trip_id" : "38_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 39,
+    "line" : "41",
+    "name" : "Cart. Grigorescu - P-ta 1 Mai",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "39_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța 1 Mai Sosire"
+    }, {
+      "trip_id" : "39_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 40,
+    "line" : "42",
+    "name" : "P-ta M. Viteazul - Str. Campului",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "40_0",
+      "direction_id" : 0,
+      "headsign" : "Campului"
+    }, {
+      "trip_id" : "40_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M.Viteazu Sosire"
+    } ]
+  }, {
+    "route_id" : 43,
+    "line" : "43P",
+    "name" : "Polus Center - Cart. Zorilor",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "43_0",
+      "direction_id" : 0,
+      "headsign" : "Dacia Service"
+    }, {
+      "trip_id" : "43_1",
+      "direction_id" : 1,
+      "headsign" : "VIVO Sosire"
+    } ]
+  }, {
+    "route_id" : 44,
+    "line" : "46",
+    "name" : "Str. Eugen Ionesco - P-ta Stefan cel Mare",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "44_0",
+      "direction_id" : 0,
+      "headsign" : "Teatru"
+    }, {
+      "trip_id" : "44_1",
+      "direction_id" : 1,
+      "headsign" : "Luminii"
+    } ]
+  }, {
+    "route_id" : 45,
+    "line" : "46B",
+    "name" : "Cart. Zorilor - Str. Aurel Vlaicu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "45_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. IRA"
+    }, {
+      "trip_id" : "45_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Zorilor"
+    } ]
+  }, {
+    "route_id" : 46,
+    "line" : "47",
+    "name" : "P-ta M. Viteazul - Str. Harghitei",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "46_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. IRA"
+    }, {
+      "trip_id" : "46_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Sud"
+    } ]
+  }, {
+    "route_id" : 47,
+    "line" : "48",
+    "name" : "Aleea Baisoara - B-dul Muncii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "47_0",
+      "direction_id" : 0,
+      "headsign" : "ERS CUG S."
+    }, {
+      "trip_id" : "47_1",
+      "direction_id" : 1,
+      "headsign" : "Baisoara Sos"
+    } ]
+  }, {
+    "route_id" : 48,
+    "line" : "48L",
+    "name" : "Aleea Baisoara - Str. Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "48_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sos."
+    }, {
+      "trip_id" : "48_1",
+      "direction_id" : 1,
+      "headsign" : "Baisoara Sos"
+    } ]
+  }, {
+    "route_id" : 49,
+    "line" : "5",
+    "name" : "P-ta Garii - str. Traian Vuia",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "49_0",
+      "direction_id" : 0,
+      "headsign" : "Electromontaj Sud"
+    }, {
+      "trip_id" : "49_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța Gării Sosire"
+    } ]
+  }, {
+    "route_id" : 50,
+    "line" : "50",
+    "name" : "Cart. Zorilor - B-dul Muncii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "50_0",
+      "direction_id" : 0,
+      "headsign" : "ERS CUG S."
+    }, {
+      "trip_id" : "50_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Zorilor"
+    } ]
+  }, {
+    "route_id" : 51,
+    "line" : "50L",
+    "name" : "Cart. Zorilor - Str. Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "51_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sos."
+    }, {
+      "trip_id" : "51_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Zorilor"
+    } ]
+  }, {
+    "route_id" : 52,
+    "line" : "52",
+    "name" : "Str. Bucium - Str. Plevnei",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "52_0",
+      "direction_id" : 0,
+      "headsign" : "Timișului Sosire"
+    }, {
+      "trip_id" : "52_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 53,
+    "line" : "6",
+    "name" : "Str. Bucium - Str. Aurel Vlaicu",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "53_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. IRA"
+    }, {
+      "trip_id" : "53_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Clabucet"
+    } ]
+  }, {
+    "route_id" : 54,
+    "line" : "7",
+    "name" : "Str. Aurel Vlaicu - Str. Izlazului",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "54_0",
+      "direction_id" : 0,
+      "headsign" : "Izlazului"
+    }, {
+      "trip_id" : "54_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. IRA"
+    } ]
+  }, {
+    "route_id" : 55,
+    "line" : "8",
+    "name" : "P-ta M. Viteazul - Str. Traian Vuia",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "55_0",
+      "direction_id" : 0,
+      "headsign" : "Electromontaj Sud"
+    }, {
+      "trip_id" : "55_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Sud"
+    } ]
+  }, {
+    "route_id" : 56,
+    "line" : "8L",
+    "name" : "Maresal C-tin Prezan - AGRO TRANSILVANIA",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "56_0",
+      "direction_id" : 0,
+      "headsign" : "Piața AGRO Sosire"
+    }, {
+      "trip_id" : "56_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 57,
+    "line" : "87B",
+    "name" : "Str. Bucium - Polus Center",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "57_0",
+      "direction_id" : 0,
+      "headsign" : "VIVO Sosire"
+    }, {
+      "trip_id" : "57_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 58,
+    "line" : "9",
+    "name" : "Str. Bucium - P-ta Garii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "58_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta Garii Sos"
+    }, {
+      "trip_id" : "58_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 59,
+    "line" : "M11",
+    "name" : "str. Posada - Feleacu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "59_0",
+      "direction_id" : 0,
+      "headsign" : "M-Releu Sosire"
+    }, {
+      "trip_id" : "59_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 60,
+    "line" : "M12",
+    "name" : "str. Posada - Valcele",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "60_0",
+      "direction_id" : 0,
+      "headsign" : "M-Biserica Vâlcele Sos"
+    }, {
+      "trip_id" : "60_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 61,
+    "line" : "M13",
+    "name" : "str. Posada - Gheorgheni",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "61_0",
+      "direction_id" : 0,
+      "headsign" : "M-Școala Gheorgheni S"
+    }, {
+      "trip_id" : "61_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 62,
+    "line" : "M16",
+    "name" : "str. Posada  - Ciurila",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "62_0",
+      "direction_id" : 0,
+      "headsign" : "M-Primăria Ciurila"
+    }, {
+      "trip_id" : "62_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 63,
+    "line" : "M21",
+    "name" : "Bucium - Floresti Cetate",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "63_0",
+      "direction_id" : 0,
+      "headsign" : "M-Str. Retezat"
+    }, {
+      "trip_id" : "63_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 64,
+    "line" : "M22",
+    "name" : "Bucium - Floresti Sesul de Sus",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "64_0",
+      "direction_id" : 0,
+      "headsign" : "M-Sesu de Sus Sosire"
+    }, {
+      "trip_id" : "64_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 65,
+    "line" : "M23",
+    "name" : "Calea Floresti - Luna de Sus",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "65_0",
+      "direction_id" : 0,
+      "headsign" : "M-Bis. Ortodoxă Sos (Luna)"
+    }, {
+      "trip_id" : "65_1",
+      "direction_id" : 1,
+      "headsign" : "Calvaria Auto Sosire"
+    } ]
+  }, {
+    "route_id" : 66,
+    "line" : "M24",
+    "name" : "Calea Floresti - Complex Urbano",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "66_0",
+      "direction_id" : 0,
+      "headsign" : "M-Urbano Floresti"
+    }, {
+      "trip_id" : "66_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța Flora"
+    } ]
+  }, {
+    "route_id" : 67,
+    "line" : "M25",
+    "name" : "Str. Bucium - Tauti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "67_0",
+      "direction_id" : 0,
+      "headsign" : "M-Tăuți Sosire"
+    }, {
+      "trip_id" : "67_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 69,
+    "line" : "M31",
+    "name" : "P-ta M.Viteazul - Comuna Baciu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "69_0",
+      "direction_id" : 0,
+      "headsign" : "M-Complex Baciu Sos"
+    }, {
+      "trip_id" : "69_1",
+      "direction_id" : 1,
+      "headsign" : "Piața Mihai Viteazul Est Sosire"
+    } ]
+  }, {
+    "route_id" : 70,
+    "line" : "M32",
+    "name" : "P-ta Garii - Baciu / Suceagu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "70_0",
+      "direction_id" : 0,
+      "headsign" : "M-Suceagu "
+    }, {
+      "trip_id" : "70_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mică Sosire"
+    } ]
+  }, {
+    "route_id" : 71,
+    "line" : "M33",
+    "name" : "P-ta Garii - Corusu / Salistea Noua",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "71_0",
+      "direction_id" : 0,
+      "headsign" : "M-Salistea Noua Sos"
+    }, {
+      "trip_id" : "71_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mica Sos."
+    } ]
+  }, {
+    "route_id" : 72,
+    "line" : "M34",
+    "name" : "P-ta Garii - Baciu / Mera",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "72_0",
+      "direction_id" : 0,
+      "headsign" : "M - Teren Fotbal Mera"
+    }, {
+      "trip_id" : "72_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mică Sosire"
+    } ]
+  }, {
+    "route_id" : 73,
+    "line" : "M35",
+    "name" : "P-ta Garii - Popesti Deal",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "73_0",
+      "direction_id" : 0,
+      "headsign" : "M-Monument Popesti Sos"
+    }, {
+      "trip_id" : "73_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mica Sos."
+    } ]
+  }, {
+    "route_id" : 74,
+    "line" : "M37",
+    "name" : "Cluj-Napoca - Feiurdeni / Satu Lung",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "74_0",
+      "direction_id" : 0,
+      "headsign" : "M-Feiurdeni Sos"
+    }, {
+      "trip_id" : "74_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mica Sos."
+    } ]
+  }, {
+    "route_id" : 75,
+    "line" : "M38",
+    "name" : "Cluj-Napoca - Macicasu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "75_0",
+      "direction_id" : 0,
+      "headsign" : "M-Macicasu"
+    }, {
+      "trip_id" : "75_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mică Sosire"
+    } ]
+  }, {
+    "route_id" : 76,
+    "line" : "M39",
+    "name" : "Cluj-Napoca - Chinteni Lac",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "76_0",
+      "direction_id" : 0,
+      "headsign" : "M-Chinteni Lac Sosire"
+    }, {
+      "trip_id" : "76_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mică Sosire"
+    } ]
+  }, {
+    "route_id" : 77,
+    "line" : "M39L",
+    "name" : "Cluj-Napoca - Deus",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "77_0",
+      "direction_id" : 0,
+      "headsign" : "M-Vechea N"
+    }, {
+      "trip_id" : "77_1",
+      "direction_id" : 1,
+      "headsign" : "Gara Mică Sosire"
+    } ]
+  }, {
+    "route_id" : 78,
+    "line" : "M41",
+    "name" : "Str. Aurel Vlaicu - Apahida",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "78_0",
+      "direction_id" : 0,
+      "headsign" : "M-Ferma Apahida"
+    }, {
+      "trip_id" : "78_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 79,
+    "line" : "M41L",
+    "name" : "Str. Aurel Vlaicu - Campenesti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "79_0",
+      "direction_id" : 0,
+      "headsign" : "M-Grădinița Câmpenești S"
+    }, {
+      "trip_id" : "79_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 80,
+    "line" : "M42",
+    "name" : "Str. Aurel Vlaicu - Sannicoara",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "80_0",
+      "direction_id" : 0,
+      "headsign" : "Guhring S"
+    }, {
+      "trip_id" : "80_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 81,
+    "line" : "M42L",
+    "name" : "Str. Aurel Vlaicu -  Parcul Industrial Nervia",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "81_0",
+      "direction_id" : 0,
+      "headsign" : "N. Balcescu  S"
+    }, {
+      "trip_id" : "81_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 82,
+    "line" : "M43",
+    "name" : "Str. Aurel Vlaicu - Dezmir",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "82_0",
+      "direction_id" : 0,
+      "headsign" : "M-Lacului"
+    }, {
+      "trip_id" : "82_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 83,
+    "line" : "M44",
+    "name" : "Str. A. Vlaicu - Corpadea",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "83_0",
+      "direction_id" : 0,
+      "headsign" : "M-Biserica Corpadea Sos"
+    }, {
+      "trip_id" : "83_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 84,
+    "line" : "M45",
+    "name" : "Str. A. Vlaicu - Pata",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "84_0",
+      "direction_id" : 0,
+      "headsign" : "M-Primarie Pata Sos"
+    }, {
+      "trip_id" : "84_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 88,
+    "line" : "18",
+    "name" : "Str. Posada - Str. Veseliei",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "88_0",
+      "direction_id" : 0,
+      "headsign" : "Veseliei "
+    }, {
+      "trip_id" : "88_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 90,
+    "line" : "30U",
+    "name" : "Grigorescu - IRA (Untold)",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "90_0",
+      "direction_id" : 0,
+      "headsign" : "Pod Someșeni"
+    }, {
+      "trip_id" : "90_1",
+      "direction_id" : 1,
+      "headsign" : "Fântanele"
+    } ]
+  }, {
+    "route_id" : 92,
+    "line" : "M26",
+    "name" : "Floresti - Cluj Napoca",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "92_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța M. Viteazul Sud"
+    }, {
+      "trip_id" : "92_1",
+      "direction_id" : 1,
+      "headsign" : "M-Str. Retezat"
+    } ]
+  }, {
+    "route_id" : 93,
+    "line" : "TE1",
+    "name" : "Transport Elevi Manastur",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "93_0",
+      "direction_id" : 0,
+      "headsign" : "Liceul Avram Iancu"
+    }, {
+      "trip_id" : "93_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 94,
+    "line" : "TE2",
+    "name" : "Transport Elevi Bucium",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "94_0",
+      "direction_id" : 0,
+      "headsign" : "Liceul Avram Iancu"
+    }, {
+      "trip_id" : "94_1",
+      "direction_id" : 1,
+      "headsign" : "Academia de Muzica"
+    } ]
+  }, {
+    "route_id" : 95,
+    "line" : "TE3",
+    "name" : "Transport Elevi Zorilor",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "95_0",
+      "direction_id" : 0,
+      "headsign" : "Liceul Avram Iancu"
+    }, {
+      "trip_id" : "95_1",
+      "direction_id" : 1,
+      "headsign" : "Ghe. Dima"
+    } ]
+  }, {
+    "route_id" : 96,
+    "line" : "TE4",
+    "name" : "Transport Elevi Unirii",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "96_0",
+      "direction_id" : 0,
+      "headsign" : "Liceul Avram Iancu"
+    }, {
+      "trip_id" : "96_1",
+      "direction_id" : 1,
+      "headsign" : "Snagov Sud"
+    } ]
+  }, {
+    "route_id" : 97,
+    "line" : "TE5",
+    "name" : "Transport Elevi IRA",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "97_0",
+      "direction_id" : 0,
+      "headsign" : "Liceul Avram Iancu"
+    }, {
+      "trip_id" : "97_1",
+      "direction_id" : 1,
+      "headsign" : "Plevnei Nord"
+    } ]
+  }, {
+    "route_id" : 105,
+    "line" : "52L",
+    "name" : "Bucium - EMERSON",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "105_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    }, {
+      "trip_id" : "105_1",
+      "direction_id" : 1,
+      "headsign" : "Academia de Muzica"
+    } ]
+  }, {
+    "route_id" : 106,
+    "line" : "TE6",
+    "name" : "Transport Elevi-Manastur - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "106_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogalniceanu"
+    }, {
+      "trip_id" : "106_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 107,
+    "line" : "TE7",
+    "name" : "Transport Elevi-Bucium - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "107_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogalniceanu"
+    }, {
+      "trip_id" : "107_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 108,
+    "line" : "TE8",
+    "name" : "Transport Elevi-Plevnei - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "108_0",
+      "direction_id" : 0,
+      "headsign" : "Biblioteca Județeană"
+    }, {
+      "trip_id" : "108_1",
+      "direction_id" : 1,
+      "headsign" : "Plevnei Nord"
+    } ]
+  }, {
+    "route_id" : 109,
+    "line" : "TE9",
+    "name" : "Transport Elevi-Unirii - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "109_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogalniceanu"
+    }, {
+      "trip_id" : "109_1",
+      "direction_id" : 1,
+      "headsign" : "Snagov Sud"
+    } ]
+  }, {
+    "route_id" : 110,
+    "line" : "TE10",
+    "name" : "Transport Elevi-Zorilor - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "110_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogalniceanu"
+    }, {
+      "trip_id" : "110_1",
+      "direction_id" : 1,
+      "headsign" : "Ghe. Dima"
+    } ]
+  }, {
+    "route_id" : 111,
+    "line" : "TE11",
+    "name" : "Transport Elevi-Drum Faget - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "111_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogalniceanu"
+    }, {
+      "trip_id" : "111_1",
+      "direction_id" : 1,
+      "headsign" : "Drum Faget"
+    } ]
+  }, {
+    "route_id" : 112,
+    "line" : "TE12",
+    "name" : "Transport Elevi-Grigorescu - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "112_0",
+      "direction_id" : 0,
+      "headsign" : "Colegiul Tehnic Anghel Saligny"
+    }, {
+      "trip_id" : "112_1",
+      "direction_id" : 1,
+      "headsign" : "Fântanele"
+    } ]
+  }, {
+    "route_id" : 114,
+    "line" : "44",
+    "name" : "Grigorescu - Soporului",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "114_0",
+      "direction_id" : 0,
+      "headsign" : "Soporului"
+    }, {
+      "trip_id" : "114_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 115,
+    "line" : "53",
+    "name" : "P-ta Agroalimentara IRA - P-ta Mihai Viteazul",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "115_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta M. Viteazul Vest"
+    }, {
+      "trip_id" : "115_1",
+      "direction_id" : 1,
+      "headsign" : "P-ta Agroalimentara IRA"
+    } ]
+  }, {
+    "route_id" : 116,
+    "line" : "29S",
+    "name" : "Sf. Ion - P.M.V. Sud",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "116_0",
+      "direction_id" : 0,
+      "headsign" : "P-ta M.Viteazu Sos"
+    }, {
+      "trip_id" : "116_1",
+      "direction_id" : 1,
+      "headsign" : "Roata Faget Sos."
+    } ]
+  }, {
+    "route_id" : 117,
+    "line" : "2",
+    "name" : "Ion Mester - P-ta Garii",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "117_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța Gării Sosire"
+    }, {
+      "trip_id" : "117_1",
+      "direction_id" : 1,
+      "headsign" : "Izlazului"
+    } ]
+  }, {
+    "route_id" : 119,
+    "line" : "10",
+    "name" : "Gheorgheni - CUG",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "119_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. ERS CUG"
+    }, {
+      "trip_id" : "119_1",
+      "direction_id" : 1,
+      "headsign" : "Snagov Nord"
+    } ]
+  }, {
+    "route_id" : 120,
+    "line" : "14",
+    "name" : "Ion Mester - CUG",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "120_0",
+      "direction_id" : 0,
+      "headsign" : "ERS CUG Sud"
+    }, {
+      "trip_id" : "120_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Clăbucet"
+    } ]
+  }, {
+    "route_id" : 121,
+    "line" : "M51",
+    "name" : "Bucium - Pensiunea Dalia Gilau ",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "121_0",
+      "direction_id" : 0,
+      "headsign" : "M Pensiunea Dalia Gilau Nord"
+    }, {
+      "trip_id" : "121_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 122,
+    "line" : "M52",
+    "name" : "Bucium - Somesul Rece",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "122_0",
+      "direction_id" : 0,
+      "headsign" : "M Uzina Electrica Nord"
+    }, {
+      "trip_id" : "122_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 131,
+    "line" : "46L",
+    "name" : "P-ţa Ştefan cel Mare  -  Colonia Faget",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "131_0",
+      "direction_id" : 0,
+      "headsign" : "Vila Tusa Sosire"
+    }, {
+      "trip_id" : "131_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța Avram Iancu"
+    } ]
+  }, {
+    "route_id" : 132,
+    "line" : "TE13",
+    "name" : "Transport Elevi-Lombului-Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "132_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogălniceanu"
+    }, {
+      "trip_id" : "132_1",
+      "direction_id" : 1,
+      "headsign" : "Giordano Bruno"
+    } ]
+  }, {
+    "route_id" : 133,
+    "line" : "TE14",
+    "name" : "Transport Elevi-Str.Campina - Liceul Teoretic Gheorghe Sincai",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "133_0",
+      "direction_id" : 0,
+      "headsign" : "Colegiul Tehnic Anghel Saligny"
+    }, {
+      "trip_id" : "133_1",
+      "direction_id" : 1,
+      "headsign" : "Plevnei Sud"
+    } ]
+  }, {
+    "route_id" : 134,
+    "line" : "52B",
+    "name" : "Str. Bucium - Str. I. Ionescu de la Brad",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "134_0",
+      "direction_id" : 0,
+      "headsign" : "I. Ionescu Sosire"
+    }, {
+      "trip_id" : "134_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 137,
+    "line" : "TE5B",
+    "name" : "Plevnei - Barc - Liceul Avram Iancu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "137_0",
+      "direction_id" : 0,
+      "headsign" : "Liceul Avram Iancu"
+    }, {
+      "trip_id" : "137_1",
+      "direction_id" : 1,
+      "headsign" : "Plevnei Nord"
+    } ]
+  }, {
+    "route_id" : 138,
+    "line" : "TE8B",
+    "name" : "Plevnei - Barc - Kogalniceanu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "138_0",
+      "direction_id" : 0,
+      "headsign" : "Str. Kogălniceanu"
+    }, {
+      "trip_id" : "138_1",
+      "direction_id" : 1,
+      "headsign" : "Plevnei Nord"
+    } ]
+  }, {
+    "route_id" : 139,
+    "line" : "M12L",
+    "name" : "Posada - Feleacu - Valcele",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "139_0",
+      "direction_id" : 0,
+      "headsign" : "M-Biserica Vâlcele Sos"
+    }, {
+      "trip_id" : "139_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 144,
+    "line" : "M75A",
+    "name" : "TE1 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "144_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 145,
+    "line" : "M76A",
+    "name" : "TE2 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "145_0",
+      "direction_id" : 0,
+      "headsign" : "M-Liceul Dumitru Tautan Floresti"
+    } ]
+  }, {
+    "route_id" : 146,
+    "line" : "M77A",
+    "name" : "TE3 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "146_0",
+      "direction_id" : 0,
+      "headsign" : "M-Sesu de Sus Sosire"
+    } ]
+  }, {
+    "route_id" : 147,
+    "line" : "M78A",
+    "name" : "TE4 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "147_0",
+      "direction_id" : 0,
+      "headsign" : "M-Liceul Dumitru Tautan Floresti"
+    } ]
+  }, {
+    "route_id" : 148,
+    "line" : "M79A",
+    "name" : "TE5 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "148_0",
+      "direction_id" : 0,
+      "headsign" : "M-Str. Retezat"
+    } ]
+  }, {
+    "route_id" : 149,
+    "line" : "M80",
+    "name" : "TE6 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "149_0",
+      "direction_id" : 0,
+      "headsign" : "M-Cetatii 2 (Floresti)"
+    }, {
+      "trip_id" : "149_1",
+      "direction_id" : 1,
+      "headsign" : "M-Scoala G. Sincai Floresti"
+    } ]
+  }, {
+    "route_id" : 150,
+    "line" : "M61",
+    "name" : "Posada - Aiton - Rediu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "150_0",
+      "direction_id" : 0,
+      "headsign" : "M Centru N"
+    }, {
+      "trip_id" : "150_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 151,
+    "line" : "M71",
+    "name" : "Str. Posada - Petrestii de Jos",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "151_0",
+      "direction_id" : 0,
+      "headsign" : "M Primaria Petrestii de Jos S"
+    }, {
+      "trip_id" : "151_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 152,
+    "line" : "54N",
+    "name" : "Zorilor - Donath",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "152_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Grigorescu"
+    }, {
+      "trip_id" : "152_1",
+      "direction_id" : 1,
+      "headsign" : "Ghe. Dima"
+    } ]
+  }, {
+    "route_id" : 153,
+    "line" : "5N",
+    "name" : "P-ta Garii - Traian Vuia",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "153_0",
+      "direction_id" : 0,
+      "headsign" : "Electromontaj Sud"
+    }, {
+      "trip_id" : "153_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța Gării Sosire"
+    } ]
+  }, {
+    "route_id" : 155,
+    "line" : "50D",
+    "name" : "P-ta Mihai Viteazu - Str. Panselutelor",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "155_0",
+      "direction_id" : 0,
+      "headsign" : "Panselutelor 9"
+    }, {
+      "trip_id" : "155_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Zorilor"
+    } ]
+  }, {
+    "route_id" : 156,
+    "line" : "M81",
+    "name" : "Str. Bucium - Savadisla",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "156_0",
+      "direction_id" : 0,
+      "headsign" : "M - Savadisla01"
+    }, {
+      "trip_id" : "156_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Clăbucet"
+    } ]
+  }, {
+    "route_id" : 157,
+    "line" : "M17",
+    "name" : "Cluj N.– sat Saliste",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "157_0",
+      "direction_id" : 0,
+      "headsign" : "Biserica lemn Saliste"
+    }, {
+      "trip_id" : "157_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 158,
+    "line" : "M18",
+    "name" : "Cluj-N – Filea de Jos – Filea de Sus",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "158_0",
+      "direction_id" : 0,
+      "headsign" : "Filea de sus"
+    }, {
+      "trip_id" : "158_1",
+      "direction_id" : 1,
+      "headsign" : "Posada"
+    } ]
+  }, {
+    "route_id" : 161,
+    "line" : "56",
+    "name" : "P-ta Mihai Viteazu- Dambu Rotund",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "161_0",
+      "direction_id" : 0,
+      "headsign" : "Gheorghe Sion Vest"
+    }, {
+      "trip_id" : "161_1",
+      "direction_id" : 1,
+      "headsign" : "Pod Traian"
+    } ]
+  }, {
+    "route_id" : 164,
+    "line" : "57",
+    "name" : "Dunarii - Gheorgheni",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "164_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Alverna"
+    }, {
+      "trip_id" : "164_1",
+      "direction_id" : 1,
+      "headsign" : "Jiului"
+    } ]
+  }, {
+    "route_id" : 166,
+    "line" : "4N",
+    "name" : "Str. Aurel Vlaicu - P-ta Garii",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "166_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța Gării Sosire"
+    }, {
+      "trip_id" : "166_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. IRA"
+    } ]
+  }, {
+    "route_id" : 167,
+    "line" : "M21S",
+    "name" : "Bucium - Ferma Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "167_0",
+      "direction_id" : 0,
+      "headsign" : "M-Luxor N (Florești)"
+    }, {
+      "trip_id" : "167_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 168,
+    "line" : "M22S",
+    "name" : "Bucium - Primaria Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "168_0",
+      "direction_id" : 0,
+      "headsign" : "M-Primăria Florești S"
+    }, {
+      "trip_id" : "168_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 169,
+    "line" : "M26S",
+    "name" : "Cluj-Napoca - Primaria Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "169_0",
+      "direction_id" : 0,
+      "headsign" : "M-Primăria Florești N"
+    }, {
+      "trip_id" : "169_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Sud"
+    } ]
+  }, {
+    "route_id" : 170,
+    "line" : "M24L",
+    "name" : "Bucium - Floresti / Ferma",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "170_0",
+      "direction_id" : 0,
+      "headsign" : "M Ferma 9 Sud"
+    }, {
+      "trip_id" : "170_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 171,
+    "line" : "57L",
+    "name" : "Gheorgheni - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "171_0",
+      "direction_id" : 0,
+      "headsign" : "EMERSON"
+    }, {
+      "trip_id" : "171_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Alverna"
+    } ]
+  }, {
+    "route_id" : 172,
+    "line" : "89S",
+    "name" : "Baciu-Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "172_0",
+      "direction_id" : 0,
+      "headsign" : "M-Regina Sud"
+    }, {
+      "trip_id" : "172_1",
+      "direction_id" : 1,
+      "headsign" : "M-Complex Baciu Sos"
+    } ]
+  }, {
+    "route_id" : 174,
+    "line" : "88A",
+    "name" : "Floresti Cetate - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "174_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    } ]
+  }, {
+    "route_id" : 175,
+    "line" : "88B",
+    "name" : "Floresti Cetate - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "175_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    } ]
+  }, {
+    "route_id" : 176,
+    "line" : "88D",
+    "name" : "Floresti Cetate - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "176_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    }, {
+      "trip_id" : "176_1",
+      "direction_id" : 1,
+      "headsign" : "M-Florești Cetate Plecare"
+    } ]
+  }, {
+    "route_id" : 177,
+    "line" : "88E",
+    "name" : "Emerson - Floresti Cetate ",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "177_0",
+      "direction_id" : 0,
+      "headsign" : "M-Str. Retezat"
+    } ]
+  }, {
+    "route_id" : 178,
+    "line" : "88F",
+    "name" : "Emerson - Floresti Cetate ",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "178_0",
+      "direction_id" : 0,
+      "headsign" : "M-Str. Retezat"
+    } ]
+  }, {
+    "route_id" : 179,
+    "line" : "88L",
+    "name" : "Chinteni - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "179_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    }, {
+      "trip_id" : "179_1",
+      "direction_id" : 1,
+      "headsign" : "M-Chinteni Lac Sosire"
+    } ]
+  }, {
+    "route_id" : 180,
+    "line" : "88K",
+    "name" : "Baciu - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "180_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    }, {
+      "trip_id" : "180_1",
+      "direction_id" : 1,
+      "headsign" : "M-Complex Baciu Sos"
+    } ]
+  }, {
+    "route_id" : 181,
+    "line" : "M27",
+    "name" : "Razoare Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "181_0",
+      "direction_id" : 0,
+      "headsign" : "M-Razoare Vest"
+    }, {
+      "trip_id" : "181_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 183,
+    "line" : "A1",
+    "name" : "Piata Mihai Viteazu - Aeroport",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "183_0",
+      "direction_id" : 0,
+      "headsign" : "Aeroport Terminal"
+    } ]
+  }, {
+    "route_id" : 184,
+    "line" : "M26N",
+    "name" : "Floresti - Cluj Napoca",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "184_0",
+      "direction_id" : 0,
+      "headsign" : "Aleea Stadionului"
+    }, {
+      "trip_id" : "184_1",
+      "direction_id" : 1,
+      "headsign" : "M-Str. Retezat"
+    } ]
+  }, {
+    "route_id" : 185,
+    "line" : "M41N",
+    "name" : "Str. Aurel Vlaicu - Apahida",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "185_0",
+      "direction_id" : 0,
+      "headsign" : "M-Ferma Apahida"
+    }, {
+      "trip_id" : "185_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 186,
+    "line" : "39C",
+    "name" : "Vama Chinteni - Creic",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "186_0",
+      "direction_id" : 0,
+      "headsign" : "CREIC Dus"
+    }, {
+      "trip_id" : "186_1",
+      "direction_id" : 1,
+      "headsign" : "Vama Chinteni"
+    } ]
+  }, {
+    "route_id" : 187,
+    "line" : "12",
+    "name" : "Aurel Vlaicu-CUG",
+    "type" : "troleibuz",
+    "directions" : [ {
+      "trip_id" : "187_0",
+      "direction_id" : 0,
+      "headsign" : "ERS CUG Sud"
+    }, {
+      "trip_id" : "187_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. IRA"
+    } ]
+  }, {
+    "route_id" : 190,
+    "line" : "D51",
+    "name" : "",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "190_0",
+      "direction_id" : 0,
+      "headsign" : "P-ța M. Viteazul Sud"
+    }, {
+      "trip_id" : "190_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 191,
+    "line" : "M75B",
+    "name" : "TE1F",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "191_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 192,
+    "line" : "M76B",
+    "name" : "TE2 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "192_0",
+      "direction_id" : 0,
+      "headsign" : "M-Florești Cetate Plecare"
+    } ]
+  }, {
+    "route_id" : 193,
+    "line" : "M76C",
+    "name" : "TE2 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "193_0",
+      "direction_id" : 0,
+      "headsign" : "M-Liceul Dumitru Tautan Floresti"
+    } ]
+  }, {
+    "route_id" : 194,
+    "line" : "M76D",
+    "name" : "TE2 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "194_0",
+      "direction_id" : 0,
+      "headsign" : "M-Someșului (Florești)"
+    } ]
+  }, {
+    "route_id" : 195,
+    "line" : "M76E",
+    "name" : "TE2 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "195_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 196,
+    "line" : "M76F",
+    "name" : "TE2 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "196_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 197,
+    "line" : "M77B",
+    "name" : "TE3 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "197_0",
+      "direction_id" : 0,
+      "headsign" : "M-Liceul Dumitru Tautan Floresti"
+    } ]
+  }, {
+    "route_id" : 200,
+    "line" : "M79B",
+    "name" : "TE5 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "200_0",
+      "direction_id" : 0,
+      "headsign" : "M-Liceul Dumitru Tautan Floresti"
+    } ]
+  }, {
+    "route_id" : 201,
+    "line" : "M79C",
+    "name" : "TE5 Floresti",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "201_0",
+      "direction_id" : 0,
+      "headsign" : "M-Liceul Dumitru Tautan Floresti"
+    } ]
+  }, {
+    "route_id" : 202,
+    "line" : "TE-OG",
+    "name" : "TE Onisifor Ghibu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "202_0",
+      "direction_id" : 0,
+      "headsign" : "Biserica Sf. Petru"
+    }, {
+      "trip_id" : "202_1",
+      "direction_id" : 1,
+      "headsign" : "Sala Sporturilor"
+    } ]
+  }, {
+    "route_id" : 205,
+    "line" : "CS",
+    "name" : "CURSA SPECIALA",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "205_0",
+      "direction_id" : 0,
+      "headsign" : "Paris"
+    }, {
+      "trip_id" : "205_1",
+      "direction_id" : 1,
+      "headsign" : "Constanța"
+    } ]
+  }, {
+    "route_id" : 206,
+    "line" : "88C",
+    "name" : "Floresti Cetate - Emerson",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "206_0",
+      "direction_id" : 0,
+      "headsign" : "Emerson Sosire"
+    } ]
+  }, {
+    "route_id" : 208,
+    "line" : "M43N",
+    "name" : "Str. Aurel Vlaicu - Dezmir",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "208_0",
+      "direction_id" : 0,
+      "headsign" : "M-Lacului"
+    }, {
+      "trip_id" : "208_1",
+      "direction_id" : 1,
+      "headsign" : "Arte Plastice"
+    } ]
+  }, {
+    "route_id" : 209,
+    "line" : "M31N",
+    "name" : "P-ta M.Viteazul - Comuna Baciu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "209_0",
+      "direction_id" : 0,
+      "headsign" : "M-Complex Baciu Sos"
+    }, {
+      "trip_id" : "209_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Est"
+    } ]
+  }, {
+    "route_id" : 210,
+    "line" : "M51N",
+    "name" : "Bucium - Pensiunea Dalia Gilau ",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "210_0",
+      "direction_id" : 0,
+      "headsign" : "M Pensiunea Dalia Gilau Nord"
+    }, {
+      "trip_id" : "210_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 211,
+    "line" : "M51U",
+    "name" : "Bucium - Pensiunea Dalia Gilau ",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "211_0",
+      "direction_id" : 0,
+      "headsign" : "M Pensiunea Dalia Gilau Nord"
+    }, {
+      "trip_id" : "211_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Bucium"
+    } ]
+  }, {
+    "route_id" : 212,
+    "line" : "49",
+    "name" : "Cart Grigorescu -Cart Gheorgheni",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "212_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. Unirii"
+    }, {
+      "trip_id" : "212_1",
+      "direction_id" : 1,
+      "headsign" : "Disp. Grigorescu"
+    } ]
+  }, {
+    "route_id" : 214,
+    "line" : "12",
+    "name" : "",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "214_0",
+      "direction_id" : 0,
+      "headsign" : "E.Quinet Sud"
+    } ]
+  }, {
+    "route_id" : 215,
+    "line" : "4S",
+    "name" : "P-ta Mihai Viteazul - str. Aurel Vlaicu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "215_0",
+      "direction_id" : 0,
+      "headsign" : "Disp. IRA"
+    }, {
+      "trip_id" : "215_1",
+      "direction_id" : 1,
+      "headsign" : "P-ța M. Viteazul Sud"
+    } ]
+  }, {
+    "route_id" : 216,
+    "line" : "M28",
+    "name" : "Donath Park - Cart. Grigorescu",
+    "type" : "autobuz",
+    "directions" : [ {
+      "trip_id" : "216_0",
+      "direction_id" : 0,
+      "headsign" : "Radio România Cluj"
+    }, {
+      "trip_id" : "216_1",
+      "direction_id" : 1,
+      "headsign" : "M-Padurii"
+    } ]
+  } ]
+}
