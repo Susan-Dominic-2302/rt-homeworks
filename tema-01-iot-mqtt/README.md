@@ -170,7 +170,7 @@ Comenzile pe care trebuie să le accepte device-ul:
 
 ### 1. Simulatorul de device
 
-- **TODO 1 – task periodic** (`PeriodicTelemetryTask`): la fiecare job citește senzorul și publică telemetria. Eliberările respectă grila, cu perioada $T$ = `periodMs`. Folosiți **așteptare absolută**, nu relativă, ca să nu apară derivă. Când temperatura depășește pragul, jobul pune un eveniment în coada de alarme.
+- **TODO 1 – task periodic** (`PeriodicLini`): la fiecare job citește senzorul și publică telemetria. Eliberările respectă grila, cu perioada $T$ = `periodMs`. Folosiți **așteptare absolută**, nu relativă, ca să nu apară derivă. Când temperatura depășește pragul, jobul pune un eveniment în coada de alarme.
 - **TODO 2 – task sporadic** (`SporadicAlarmTask`): publică alarmele și impune intervalul minim între sosiri `MIN_INTERARRIVAL_MS`: evenimentele care sosesc mai des sunt respinse.
 - **TODO 3 – task aperiodic** (`AperiodicCommandTask`): execută comenzile din tabelul de mai sus și publică o confirmare pe topic-ul `status`. O comandă greșită produce un mesaj `ERROR ...` și nu oprește taskul.
 

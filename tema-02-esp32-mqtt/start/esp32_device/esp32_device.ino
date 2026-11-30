@@ -339,7 +339,7 @@ void setup()
     //   ca primele mesaje publicate să nu se piardă. Alegeți prioritățile
     //   între 2 și 19: peste loopTask (1), sub taskurile sistemului pentru
     //   evenimente și Wi-Fi (20, 23). Stiva, în octeți: cel puțin 4096.
-    xTaskCreate(run_PeriodicTelemetryTask, "PeriodicTelemetryTask", 4096, NULL, 5, NULL);
+    xTaskCreate(run_PeriodicTelemetryTask, "PeriodicLini", 4096, NULL, 5, NULL);
     xTaskCreate(run_SporadicAlarmTask, "SporadicAlarmTask", 4096, NULL, 5, NULL);
     xTaskCreate(run_AperiodicCommandTask, "AperiodicCommandTask", 4096, NULL, 5, NULL);
 }

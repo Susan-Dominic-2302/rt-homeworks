@@ -1,14 +1,21 @@
 
+import org.eclipse.paho.client.mqttv3.MqttException;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.LinkedBlockingQueue;
+import javax.swing.JOptionPane;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
+
 /**
  *
  * @author domin
@@ -17,24 +24,21 @@ public class AplicatieJava extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AplicatieJava.class.getName());
 
-    Map<String, Integer> lini = new ConcurrentHashMap<>(Map.of(
-            "Anna", 1,
-            "Aurel", 2,
-            "Banana", 3
-    ));
-        Map<String, Integer> stati = new ConcurrentHashMap<>(Map.of(
+    static ConcurrentHashMap<Integer, ParkingClient.Linie> lini = new ConcurrentHashMap<>();
+    Map<String, Integer> stati = new ConcurrentHashMap<>(Map.of(
             "Anna", 1,
             "Aurel", 2,
             "Banana", 3
     ));
 
+    public static ConcurrentHashMap<Integer, DateLinie> dateLinii = new ConcurrentHashMap<>();
 
     /**
      * Creates new form AplicatieJava
      */
     public AplicatieJava() {
         initComponents();
-       // list1.setVisible(false);
+        // list1.setVisible(false);
 
     }
 
@@ -53,6 +57,7 @@ public class AplicatieJava extends javax.swing.JFrame {
         jTextField2 = new javax.swing.JTextField();
         list2 = new java.awt.List();
         jLabel2 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -62,6 +67,7 @@ public class AplicatieJava extends javax.swing.JFrame {
             public void caretPositionChanged(java.awt.event.InputMethodEvent evt) {
                 jTextField1CaretPositionChanged(evt);
             }
+
             public void inputMethodTextChanged(java.awt.event.InputMethodEvent evt) {
             }
         });
@@ -70,10 +76,14 @@ public class AplicatieJava extends javax.swing.JFrame {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 jTextField1KeyPressed(evt);
             }
+
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jTextField1KeyReleased(evt);
             }
         });
+
+        list1.addItemListener(this::list1ItemStateChanged);
+        list1.addActionListener(this::list1ActionPerformed);
 
         jLabel1.setText("Lini autobuz");
 
@@ -83,6 +93,7 @@ public class AplicatieJava extends javax.swing.JFrame {
             public void caretPositionChanged(java.awt.event.InputMethodEvent evt) {
                 jTextField2CaretPositionChanged(evt);
             }
+
             public void inputMethodTextChanged(java.awt.event.InputMethodEvent evt) {
             }
         });
@@ -91,50 +102,60 @@ public class AplicatieJava extends javax.swing.JFrame {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 jTextField2KeyPressed(evt);
             }
+
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jTextField2KeyReleased(evt);
             }
         });
 
+        list2.addItemListener(this::list2ItemStateChanged);
+
         jLabel2.setText("Stati autobuz");
+
+        jButton1.setText("Selecteaza");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jTextField1)
-                        .addComponent(list1, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jTextField2)
-                        .addComponent(list2, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30))
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(20, 20, 20)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                .addComponent(jTextField1)
+                                                .addComponent(list1, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                .addComponent(jButton1)
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                        .addComponent(jTextField2)
+                                                        .addComponent(list2, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(list2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(list1, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(140, Short.MAX_VALUE))
+                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(16, 16, 16)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jLabel2)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(list2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jLabel1)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(list1, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 94, Short.MAX_VALUE)
+                                .addComponent(jButton1)
+                                .addGap(23, 23, 23))
         );
 
         pack();
@@ -147,7 +168,9 @@ public class AplicatieJava extends javax.swing.JFrame {
 
     private void updateLini() {
         String text = jTextField1.getText();
-                list1.removeAll();
+        list1.removeAll();
+        jLabel1.setText("Lini autobuz");
+        jLabel1.setForeground(javax.swing.UIManager.getColor("TextField.foreground"));
         if (text.isBlank()) {
             return;
         }
@@ -155,22 +178,31 @@ public class AplicatieJava extends javax.swing.JFrame {
         this.revalidate(); // Recalculates layout without the hidden component
         this.repaint();
         List<String> localList = new ArrayList<>();
-        for (String item : lini.keySet()) {
-            if (item.toLowerCase().contains(text.toLowerCase())) {
-                localList.add(item);
+        for (Integer item : lini.keySet()) {
+            ParkingClient.Linie linie=lini.get(item);
+            if (linie.line.toLowerCase().contains(text.toLowerCase())) {
+                localList.add(linie.line);
             }
         }
         Collections.sort(localList);
 
         for (String item : localList) {
-            
+
             list1.add(item);
         }
     }
-    
-        private void updateStati() {
+
+    private void updateStati() {
+        String textlinii = jTextField1.getText();
+        jLabel1.setText("Lini autobuz");
+        if (textlinii.isBlank()) {
+            jLabel1.setText("!!Alegeti linia!!");
+            jLabel1.setForeground(java.awt.Color.RED);
+            return;
+        }
         String text = jTextField2.getText();
-                list2.removeAll();
+        list1.removeAll();
+        list2.removeAll();
         if (text.isBlank()) {
             return;
         }
@@ -186,7 +218,7 @@ public class AplicatieJava extends javax.swing.JFrame {
         Collections.sort(localList);
 
         for (String item : localList) {
-            
+
             list2.add(item);
         }
     }
@@ -233,14 +265,39 @@ public class AplicatieJava extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField2KeyReleased
 
+    private void list1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_list1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_list1ActionPerformed
+
+    private void list1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_list1ItemStateChanged
+        // TODO add your handling code here:
+        jTextField1.setText(list1.getSelectedItem());
+    }//GEN-LAST:event_list1ItemStateChanged
+
+    private void list2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_list2ItemStateChanged
+        // TODO add your handling code here:
+        jTextField2.setText(list2.getSelectedItem());
+
+    }//GEN-LAST:event_list2ItemStateChanged
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        String liniText = jTextField1.getText();
+        String statiText = jTextField2.getText();
+        if (liniText.isBlank() || statiText.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Nu s-a selectat linia sau statia dorita!");
+            return;
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String args[]) throws MqttException, InterruptedException, IOException {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -256,9 +313,52 @@ public class AplicatieJava extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new AplicatieJava().setVisible(true));
+
+        ParkingClient linieGetter=new ParkingClient();
+        linieGetter.primireLinii(lini);
+
+
+
+
+
+        String deviceId = args.length > 0 ? args[0] : "device-1";
+        System.out.println("Pornire simulator pentru " + deviceId);
+
+        TemperatureSensor sensor = new TemperatureSensor();
+
+        MqttConnection mqtt = new MqttConnection(Config.STUDENT + "-" + deviceId);
+        mqtt.connect();
+
+        // cozile prin care comunică taskurile
+        BlockingQueue<TemperatureEvent> alarmEvents = new LinkedBlockingQueue<>();
+        BlockingQueue<String> commands = new LinkedBlockingQueue<>();
+
+
+        // comenzile primite pe MQTT ajung direct în coada commands
+        mqtt.subscribe(Config.commandTopic(deviceId), commands);
+
+        PeriodicLini periodic = new PeriodicLini(deviceId, sensor, mqtt, alarmEvents);
+        SporadicAlarmTask sporadic = new SporadicAlarmTask(deviceId, mqtt, alarmEvents);
+        AperiodicCommandTask aperiodic = new AperiodicCommandTask(deviceId, sensor, mqtt, commands, periodic);
+
+        FanoutConsumer fanoutConsumer = new FanoutConsumer(dateLinii);
+
+        new Thread(fanoutConsumer, "fanoutConsumer").start();
+
+        Thread.sleep(1000);
+        System.out.println("\n\n---------------------------------------------------------------------------------\n\n");
+
+        for (Integer id : dateLinii.keySet()) {
+            System.out.println(id);
+        }
+
+//        new Thread(periodic, "periodic").start();
+//        new Thread(sporadic, "sporadic").start();
+//        new Thread(aperiodic, "aperiodic").start();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JTextField jTextField1;

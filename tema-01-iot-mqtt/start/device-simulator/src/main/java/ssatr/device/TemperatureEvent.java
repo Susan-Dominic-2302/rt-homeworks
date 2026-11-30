@@ -1,9 +1,9 @@
 package ssatr.device;
 
 public class TemperatureEvent {
-    final Double temperature;
-    final long time;
-    final double threshold;
+    public final Double temperature;
+    public final long time;
+    public final double threshold;
 
     public TemperatureEvent(Double temperature, long time, double threshold) {
         this.temperature = temperature;
