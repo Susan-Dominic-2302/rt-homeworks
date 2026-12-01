@@ -93,7 +93,8 @@ public class FanoutConsumer implements Runnable {
             String message = new String(delivery.getBody(), "UTF-8");
             ObjectMapper mapper = new ObjectMapper();
             DateLinie linie = mapper.readValue(message, DateLinie.class);
-            dateLinii.put(linie.routeId,linie);
+            //dateLinii.put(linie.routeId,linie);
+            dateLinii.put(linie.id, linie);
             System.out.println(" [x] Received in " + queueName + ": '" + linie.toString() + "'");
         };
 

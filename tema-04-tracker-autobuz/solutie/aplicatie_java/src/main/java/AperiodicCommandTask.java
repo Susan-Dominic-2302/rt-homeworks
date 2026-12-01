@@ -54,7 +54,7 @@ public class AperiodicCommandTask implements Runnable {
                 switch (tagValueCommand[0]) {
                     case "SET_INTERVAL":
                         try {
-                            periodic.setPeriodMs(Long.parseLong(tagValueCommand[1]));
+                            //periodic.setPeriodMs(Long.parseLong(tagValueCommand[1]));
                             mqtt.publish(topic, mesaj + "OK " + Arrays.toString(tagValueCommand));
                         } catch (NumberFormatException | ArrayIndexOutOfBoundsException ignored) {
                             mqtt.publish(topic, "ERROR " + Arrays.toString(tagValueCommand));
@@ -63,7 +63,7 @@ public class AperiodicCommandTask implements Runnable {
 
                     case "SET_THRESHOLD":
                         try{
-                        periodic.setThreshold(Double.parseDouble(tagValueCommand[1]));
+                        //periodic.setThreshold(Double.parseDouble(tagValueCommand[1]));
                         mqtt.publish(topic, mesaj + "OK " + Arrays.toString(tagValueCommand));
                         } catch (NumberFormatException | ArrayIndexOutOfBoundsException ignored) {
                             mqtt.publish(topic, "ERROR " + Arrays.toString(tagValueCommand));
@@ -76,7 +76,7 @@ public class AperiodicCommandTask implements Runnable {
                         break;
 
                     case "STATUS":
-                        System.out.println("PERIOADA: "+periodic.getPeriodMs()+"; PRAGUL: "+periodic.getThreshold());
+                        //System.out.println("PERIOADA: "+periodic.getPeriodMs()+"; PRAGUL: "+periodic.getThreshold());
                         mqtt.publish(topic, mesaj + "OK " + tagValueCommand[0]);
                         break;
 

@@ -10,13 +10,11 @@ public class Config {
     //                                    susan-dominik
     public static final String STUDENT = "susan-dominic";
 
-    private static final String DEVICES = "ssatr/" + STUDENT + "/devices/";
+    private static final String DEVICES = "ssatr/" + STUDENT + "/server";
 
-    /**
-     * date periodice: "deviceId;timestamp;temperatura"
-     */
-    public static String telemetryTopic(String deviceId) {
-        return DEVICES + deviceId + "/telemetry";
+
+    public static String distanceTopic() {
+        return DEVICES + "/distance";
     }
 
     /**
@@ -29,8 +27,8 @@ public class Config {
     /**
      * comenzi de la business service către device: "SET_INTERVAL 2000" etc.
      */
-    public static String commandTopic(String deviceId) {
-        return DEVICES + deviceId + "/commands";
+    public static String commandTopic() {
+        return DEVICES + "/commands";
     }
 
     /**

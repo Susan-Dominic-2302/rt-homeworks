@@ -48,7 +48,7 @@ public class PeriodicTelemetryTask1 implements Runnable {
             //      de ex. String.format(Locale.US, "%.2f", t), ca să poată fi citită
             //      cu Double.parseDouble în business-service)
 
-            String topic = Config.telemetryTopic(deviceId);
+            String topic = Config.distanceTopic();//Config.telemetryTopic(deviceId);
             String timestamp = String.valueOf(System.currentTimeMillis());
             String temperatura = String.format(Locale.US, "%.2f", t);
             String mesaj = deviceId + ";" + timestamp + ";" + temperatura;

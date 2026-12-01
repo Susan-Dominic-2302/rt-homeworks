@@ -25,14 +25,14 @@ public class AplicatieJava extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AplicatieJava.class.getName());
 
     static ConcurrentHashMap<Integer, ParkingClient.Linie> lini = new ConcurrentHashMap<>();
-    Map<String, Integer> stati = new ConcurrentHashMap<>(Map.of(
-            "Anna", 1,
-            "Aurel", 2,
-            "Banana", 3
-    ));
+     List<ParkingClient.Statie> stati = new ArrayList<>();
 
     public static ConcurrentHashMap<Integer, DateLinie> dateLinii = new ConcurrentHashMap<>();
+    public static MqttConnection mqtt;
 
+    public volatile Boolean urmareste_statia=Boolean.FALSE;
+
+    private PeriodicLini periodic;
     /**
      * Creates new form AplicatieJava
      */
@@ -175,13 +175,13 @@ public class AplicatieJava extends javax.swing.JFrame {
             return;
         }
         list1.setVisible(true);
-        this.revalidate(); // Recalculates layout without the hidden component
+        this.revalidate(); //
         this.repaint();
         List<String> localList = new ArrayList<>();
         for (Integer item : lini.keySet()) {
             ParkingClient.Linie linie=lini.get(item);
             if (linie.line.toLowerCase().contains(text.toLowerCase())) {
-                localList.add(linie.line);
+                localList.add(linie.line+" - "+linie.routeId);
             }
         }
         Collections.sort(localList);
@@ -203,16 +203,16 @@ public class AplicatieJava extends javax.swing.JFrame {
         String text = jTextField2.getText();
         list1.removeAll();
         list2.removeAll();
-        if (text.isBlank()) {
-            return;
-        }
-        list2.setVisible(true);
-        this.revalidate(); // Recalculates layout without the hidden component
+//        if (text.isBlank()) {
+//            return;
+//        }
+        list2.setVisible(true); //Asta nu mai era necesar parca, dar las ca merge
+        this.revalidate();
         this.repaint();
         List<String> localList = new ArrayList<>();
-        for (String item : stati.keySet()) {
-            if (item.toLowerCase().contains(text.toLowerCase())) {
-                localList.add(item);
+        for (ParkingClient.Statie item : stati) {
+            if (item.name.toLowerCase().contains(text.toLowerCase())) {
+                localList.add(item.name+" - "+item.id);
             }
         }
         Collections.sort(localList);
@@ -255,6 +255,17 @@ public class AplicatieJava extends javax.swing.JFrame {
 
     private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
         // TODO add your handling code here:
+        String textlinii = jTextField1.getText();
+        String route_id = textlinii.substring(textlinii.lastIndexOf(' ') + 1);
+        ParkingClient.Linie linie=lini.get(Integer.valueOf(route_id));
+        ParkingClient linieGetter=new ParkingClient();
+        try {
+            linieGetter.primireStati(stati,linie);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }//GEN-LAST:event_jTextField2ActionPerformed
 
     private void jTextField2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextField2KeyPressed
@@ -271,7 +282,37 @@ public class AplicatieJava extends javax.swing.JFrame {
 
     private void list1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_list1ItemStateChanged
         // TODO add your handling code here:
-        jTextField1.setText(list1.getSelectedItem());
+        String sel = list1.getSelectedItem();
+        if (sel == null) return;
+
+        jTextField1.setText(sel);
+
+        Integer routeId;
+
+        try {
+            routeId = Integer.valueOf(sel.substring(sel.lastIndexOf(' ') + 1).trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+
+        ParkingClient.Linie linie = lini.get(routeId);
+        if (linie == null) return;
+
+        new Thread(()->{ /// mai frumos asa pt ca putem face update asincron la afisarea statiilor
+            List<ParkingClient.Statie> noi = new ArrayList<>();
+            try {
+                new ParkingClient().primireStati(noi, linie);
+            } catch (Exception e) {
+                e.printStackTrace();
+                return;
+            }
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                stati = noi;                   // lista nouă, nu se mai adună peste cea veche
+                updateStati();                 //afisez pe "Selectati Statia" toate statiile
+            });
+
+        }).start();
+
     }//GEN-LAST:event_list1ItemStateChanged
 
     private void list2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_list2ItemStateChanged
@@ -288,6 +329,50 @@ public class AplicatieJava extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Nu s-a selectat linia sau statia dorita!");
             return;
         }
+
+        //vedem linia selectata
+        String selLinie = jTextField1.getText();
+        if (selLinie == null) return;
+
+        Integer routeId;
+        try {
+            routeId = Integer.valueOf(selLinie.substring(selLinie.lastIndexOf(' ') + 1).trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+
+        ParkingClient.Linie linie = lini.get(routeId);
+        if (linie == null) return;
+
+        //vedem statia selectata
+        String selStstie = jTextField2.getText();
+        if (selStstie == null) return;
+
+        Integer statie_id;
+        try {
+            statie_id = Integer.valueOf(selStstie.substring(selStstie.lastIndexOf(' ') + 1).trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+
+        ParkingClient.Statie statie=new ParkingClient.Statie();
+        for(ParkingClient.Statie statia:stati)
+        {
+            if(statia.id==statie_id){
+                statie=statia;
+                break;
+            }
+        }
+        if (linie == null) return;
+
+
+        if (mqtt == null) {
+            JOptionPane.showMessageDialog(this, "Conexiunea MQTT nu e gata.");
+            return;
+        }
+        if (periodic != null) periodic.opreste();
+        periodic = new PeriodicLini(linie, statie, dateLinii, mqtt);
+        new Thread(periodic, "periodic").start();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -326,7 +411,7 @@ public class AplicatieJava extends javax.swing.JFrame {
 
         TemperatureSensor sensor = new TemperatureSensor();
 
-        MqttConnection mqtt = new MqttConnection(Config.STUDENT + "-" + deviceId);
+        mqtt = new MqttConnection(Config.STUDENT + "-" + deviceId);
         mqtt.connect();
 
         // cozile prin care comunică taskurile
@@ -335,11 +420,12 @@ public class AplicatieJava extends javax.swing.JFrame {
 
 
         // comenzile primite pe MQTT ajung direct în coada commands
-        mqtt.subscribe(Config.commandTopic(deviceId), commands);
+        mqtt.subscribe(Config.commandTopic(), commands);
 
-        PeriodicLini periodic = new PeriodicLini(deviceId, sensor, mqtt, alarmEvents);
+
+      //  PeriodicLini periodic = new PeriodicLini(deviceId, sensor, mqtt, alarmEvents);
         SporadicAlarmTask sporadic = new SporadicAlarmTask(deviceId, mqtt, alarmEvents);
-        AperiodicCommandTask aperiodic = new AperiodicCommandTask(deviceId, sensor, mqtt, commands, periodic);
+//        AperiodicCommandTask aperiodic = new AperiodicCommandTask(deviceId, sensor, mqtt, commands, periodic);
 
         FanoutConsumer fanoutConsumer = new FanoutConsumer(dateLinii);
 

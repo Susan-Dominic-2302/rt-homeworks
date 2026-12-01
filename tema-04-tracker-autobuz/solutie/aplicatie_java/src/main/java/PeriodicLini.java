@@ -1,106 +1,58 @@
-
 import java.util.Locale;
-import java.util.Random;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * TASK PERIODIC, cu perioada T = periodMs: fiecare job citește senzorul și
- * publică valoarea pe topic-ul de telemetrie.
- * <p>
- * Dacă temperatura depășește pragul, taskul NU tratează el alarma, ci doar
- * semnalează un eveniment în coada alarmEvents. Alarma este tratată de
- * taskul sporadic.
- */
 public class PeriodicLini implements Runnable {
 
-    private final String deviceId;
-    private final TemperatureSensor sensor;
+    private final ParkingClient.Linie linie;
+    private final ParkingClient.Statie statie;
+    private final ConcurrentHashMap<Integer, DateLinie> dateLinii;
     private final MqttConnection mqtt;
-    private final BlockingQueue<TemperatureEvent> alarmEvents;
-    private final Random random = new Random();
+    private final long periodMs = 2000;
+    private volatile boolean activ = true;
 
-
-    // volatile: sunt citite aici, dar modificate de taskul aperiodic (alt thread)
-    private volatile AtomicLong periodMs = new AtomicLong(2000);
-    private volatile double threshold = 28.0;
-    private final Object thresholdMutex = new Object();
-
-    public PeriodicLini(String deviceId, TemperatureSensor sensor, MqttConnection mqtt,
-                        BlockingQueue<TemperatureEvent> alarmEvents) {
-        this.deviceId = deviceId;
-        this.sensor = sensor;
+    public PeriodicLini(ParkingClient.Linie linie, ParkingClient.Statie statie,
+                        ConcurrentHashMap<Integer, DateLinie> dateLinii, MqttConnection mqtt) {
+        this.linie = linie;
+        this.statie = statie;
+        this.dateLinii = dateLinii;
         this.mqtt = mqtt;
-        this.alarmEvents = alarmEvents;
     }
+
+    public void opreste() { activ = false; }
 
     @Override
     public void run() {
-        long periodNano, start = System.nanoTime();
-        // TODO 1: implementați bucla taskului periodic. Fiecare job:
-        for (; ; ) {
-
-            //   - citiți temperatura: sensor.read()
-            double t = sensor.read();
-
-            //   - publicați pe Config.telemetryTopic(deviceId) mesajul "deviceId;timestamp;temperatura"
-            //     (timestamp = System.currentTimeMillis(); temperatura cu punct zecimal,
-            //      de ex. String.format(Locale.US, "%.2f", t), ca să poată fi citită
-            //      cu Double.parseDouble în business-service)
-
-            String topic = Config.telemetryTopic(deviceId);
-            String timestamp = String.valueOf(System.currentTimeMillis());
-            String temperatura = String.format(Locale.US, "%.2f", t);
-            String mesaj = deviceId + ";" + timestamp + ";" + temperatura;
-            mqtt.publish(topic, mesaj);
-
-            //   - dacă temperatura > threshold, puneți valoarea în coada alarmEvents
-            double threshold = getThreshold();
-            if (t > threshold)
-                alarmEvents.add(new TemperatureEvent(t, System.currentTimeMillis(), threshold));
-
-            //
-            // Folosiți așteptare absolută, nu relativă: Thread.sleep(periodMs) după
-            // fiecare job duce la derivă (perioada reală devine T + C + întârzieri).
-            // Calculați eliberarea următorului job pe grilă (next = next + periodMs)
-            // și așteptați doar cât a mai rămas până la ea. Pentru grilă folosiți
-            // un timp monoton: System.nanoTime().
-            periodNano = getPeriodMs() * 1_000_000L;
-            long workTimeRelativeToStart = System.nanoTime() - start;
-            long workTimeRelativeToLastTaskStartTick = workTimeRelativeToStart % periodNano;
-            long waitingTimeBetweenWorkAndNextTaskStartTick = periodNano - workTimeRelativeToLastTaskStartTick;
-            try {
-                Thread.sleep(waitingTimeBetweenWorkAndNextTaskStartTick / 1_000_000L + random.nextInt(150));
-            } catch (InterruptedException e) {
-                System.out.println("\n**********************\n" +
-                        "Ceva greseala la timpul de asteptare" +
-                        "\n**********************\n");
-                throw new RuntimeException(e);
+        long next = System.nanoTime();               // grilă absolută, fără derivă
+        while (activ) {
+            DateLinie v = celMaiApropiat();
+            if (v != null) {
+                double d = distantaMetri(v, statie);
+                mqtt.publish(Config.distanceTopic(), String.format(Locale.US, "%.0f", d));
+                System.out.println("\n Pozitie publicata = " + d + "m\n");
             }
-
-            //
-            // periodMs se poate schimba în timpul rulării (comanda SET_INTERVAL),
-            // deci citiți-l la fiecare job.
+            next += periodMs * 1_000_000L;
+            long asteapta = (next - System.nanoTime()) / 1_000_000L;
+            if (asteapta > 0) {
+                try { Thread.sleep(asteapta); }
+                catch (InterruptedException e) { return; }   // oprire curată
+            }
         }
     }
 
-    public synchronized void setPeriodMs(long periodMs) {
-        this.periodMs.set(periodMs);
-    }
-
-    public synchronized void setThreshold(double threshold) {
-        synchronized (thresholdMutex) {
-            this.threshold = threshold;
+    private DateLinie celMaiApropiat() {
+        DateLinie best = null;
+        double bestD = Double.MAX_VALUE;
+        for (DateLinie v : dateLinii.values()) {
+            if (v.routeId == null || v.routeId != linie.routeId) continue;
+            double d = distantaMetri(v, statie);
+            if (d < bestD) { bestD = d; best = v; }
         }
+        return best;                                  // null dacă nu e niciun vehicul
     }
 
-    public synchronized long getPeriodMs() {
-        return periodMs.get();
-    }
-
-    public synchronized double getThreshold() {
-        synchronized (thresholdMutex) {
-            return threshold;
-        }
+    public static double distantaMetri(DateLinie v, ParkingClient.Statie s) {
+        double dy = (s.lat - v.lat) * 111_320;
+        double dx = (s.lon - v.lon) * 111_320 * Math.cos(Math.toRadians(v.lat));
+        return Math.sqrt(dx * dx + dy * dy);
     }
 }
