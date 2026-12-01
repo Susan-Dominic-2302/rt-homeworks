@@ -16,6 +16,8 @@ public class Config {
     public static String distanceTopic() {
         return DEVICES + "/distance";
     }
+    public static String comandaTopic() {return DEVICES + "/comanda";} // ssatr/susan-dominic/server/comanda
+
 
     /**
      * alarme (sporadice): "deviceId;timestamp;temperatura;prag"

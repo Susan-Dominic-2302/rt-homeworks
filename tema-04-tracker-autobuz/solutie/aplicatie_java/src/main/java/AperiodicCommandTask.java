@@ -51,6 +51,7 @@ public class AperiodicCommandTask implements Runnable {
                 String timestamp = String.valueOf(System.currentTimeMillis());
                 String mesaj = deviceId + ";" + timestamp + ";";
                 String topic = Config.statusTopic(deviceId);
+
                 switch (tagValueCommand[0]) {
                     case "SET_INTERVAL":
                         try {

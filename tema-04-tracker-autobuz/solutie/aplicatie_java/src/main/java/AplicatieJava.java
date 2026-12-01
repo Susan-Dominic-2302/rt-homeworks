@@ -32,7 +32,7 @@ public class AplicatieJava extends javax.swing.JFrame {
 
     public volatile Boolean urmareste_statia=Boolean.FALSE;
 
-    private PeriodicLini periodic;
+    private volatile PeriodicLini periodic;
     /**
      * Creates new form AplicatieJava
      */
@@ -373,8 +373,16 @@ public class AplicatieJava extends javax.swing.JFrame {
         if (periodic != null) periodic.opreste();
         periodic = new PeriodicLini(linie, statie, dateLinii, mqtt);
         new Thread(periodic, "periodic").start();
+
+
+        mqtt.publish(Config.comandaTopic(), "START");
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    public void opresteMonitorizarea() {
+        PeriodicLini p = periodic;
+        if (p != null) p.opreste();
+        System.out.println("Task periodic oprit.");
+    }
     /**
      * @param args the command line arguments
      */
@@ -397,50 +405,20 @@ public class AplicatieJava extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new AplicatieJava().setVisible(true));
+        AplicatieJava app = new AplicatieJava();
+        java.awt.EventQueue.invokeLater(() -> app.setVisible(true));
 
-        ParkingClient linieGetter=new ParkingClient();
+        ParkingClient linieGetter = new ParkingClient();
         linieGetter.primireLinii(lini);
 
-
-
-
-
-        String deviceId = args.length > 0 ? args[0] : "device-1";
-        System.out.println("Pornire simulator pentru " + deviceId);
-
-        TemperatureSensor sensor = new TemperatureSensor();
-
-        mqtt = new MqttConnection(Config.STUDENT + "-" + deviceId);
+        mqtt = new MqttConnection(Config.STUDENT + "-server");
         mqtt.connect();
 
-        // cozile prin care comunică taskurile
-        BlockingQueue<TemperatureEvent> alarmEvents = new LinkedBlockingQueue<>();
-        BlockingQueue<String> commands = new LinkedBlockingQueue<>();
+        BlockingQueue<String> inboxComenzi = new LinkedBlockingQueue<>();
+        mqtt.subscribe(Config.comandaTopic(), inboxComenzi);
 
-
-        // comenzile primite pe MQTT ajung direct în coada commands
-        mqtt.subscribe(Config.commandTopic(), commands);
-
-
-      //  PeriodicLini periodic = new PeriodicLini(deviceId, sensor, mqtt, alarmEvents);
-        SporadicAlarmTask sporadic = new SporadicAlarmTask(deviceId, mqtt, alarmEvents);
-//        AperiodicCommandTask aperiodic = new AperiodicCommandTask(deviceId, sensor, mqtt, commands, periodic);
-
-        FanoutConsumer fanoutConsumer = new FanoutConsumer(dateLinii);
-
-        new Thread(fanoutConsumer, "fanoutConsumer").start();
-
-        Thread.sleep(1000);
-        System.out.println("\n\n---------------------------------------------------------------------------------\n\n");
-
-        for (Integer id : dateLinii.keySet()) {
-            System.out.println(id);
-        }
-
-//        new Thread(periodic, "periodic").start();
-//        new Thread(sporadic, "sporadic").start();
-//        new Thread(aperiodic, "aperiodic").start();
+        new Thread(new AscultaComanda(inboxComenzi, app), "aperiodic-comanda").start();
+        new Thread(new FanoutConsumer(dateLinii), "fanoutConsumer").start();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -1,12 +1,12 @@
 // Conexiunea plăcii: Wi-Fi, ora exactă (SNTP) și clientul MQTT.
 // Gata implementată (connection.cpp), nu trebuie modificată: este
-// aceeași ca în tema 02 (echivalentul clasei MqttConnection din tema 01).
+// echivalentul clasei MqttConnection din tema 01.
 //
 // Ordinea apelurilor, în setup():
 //
 //   wifi_connect();   // blochează până când placa este în rețea
 //   time_sync();      // după Wi-Fi: ora exactă, pentru epoch_ms()
-//   ...               // mutexul și coada voastră (TODO 0 a)
+//   ...               // cozile voastre (TODO 0 a)
 //   mqtt_start();     // după cozi: comenzile primite ajung în command_received()
 //   ...               // taskurile voastre (TODO 0 b): publică prin mqtt_publish()
 
@@ -37,18 +37,20 @@ int64_t epoch_ms(void);
 // Pentru fiecare comandă primită apelează command_received().
 void mqtt_start(void);
 
-// Publică text pe topic-ul device-ului de tipul kind (aici, doar "lights"),
-// cu QoS 1. Se poate apela din orice task, după mqtt_start(); dacă
+// Publică text pe topic-ul device-ului de tipul kind ("telemetry", "alarm",
+// "status"), cu QoS 1. Se poate apela din orice task, după mqtt_start(); dacă
 // placa nu s-a conectat încă la broker, mesajul așteaptă în clientul MQTT.
 // Întoarce false dacă mesajul nu a putut fi trimis.
 //
-//   mqtt_publish("lights", "esp32-a1b2c3;1727600000000;CAR_GREEN;GREEN;RED;0;0");
+//   mqtt_publish("telemetry", "esp32-a1b2c3;1727600000000;23.45");
 bool mqtt_publish(const char* kind, const char* text);
 
 // Apelată de clientul MQTT pentru fiecare comandă primită, de exemplu
-// "BUTTON". O scrieți voi, în esp32_semafor.ino.
+// "SET_INTERVAL 1000". O scrieți voi, în esp32_device.ino.
 //
 // Rulează pe taskul clientului MQTT, nu pe taskurile voastre: doar puneți
 // comanda în coadă, nu o executați aici. text este valid doar în timpul
 // apelului, deci se copiază (xQueueSend copiază elementul cozii).
+
 void command_received(const char* text);
+void distance_received(const char* text);

@@ -30,6 +30,7 @@ const char* const DEVICE_ID = read_device_id();
 
 static esp_mqtt_client_handle_t g_client = NULL;
 static char g_command_topic[80];
+static char g_distance_topic[80];//--------------------------------------------------------------------------------------------
 
 void wifi_connect(void) {
     Serial.printf("conectare la Wi-Fi \"%s\"", WIFI_SSID);
@@ -87,7 +88,9 @@ static void on_mqtt_event(void* handler_arg, esp_event_base_t base, int32_t even
         // Abonarea se reface la fiecare (re)conectare: brokerul uită
         // abonările unui client care s-a deconectat.
         esp_mqtt_client_subscribe(g_client, g_command_topic, 1);
-        Serial.printf("[mqtt] conectat la %s, abonat la %s\n", BROKER_URI, g_command_topic);
+        esp_mqtt_client_subscribe(g_client, g_distance_topic, 1);//-------------------------------------------------------------------------------------------------------
+       // Serial.printf("[mqtt] conectat la %s, abonat la %s\n", BROKER_URI, g_command_topic);
+       Serial.printf("[mqtt] conectat la %s, abonat la %s\n", BROKER_URI, g_distance_topic);//-------------------------------------------------------------------
     } else if (event_id == MQTT_EVENT_DISCONNECTED) {
         Serial.println("[mqtt] deconectat, clientul reîncearcă singur");
     } else if (event_id == MQTT_EVENT_DATA) {
@@ -98,15 +101,20 @@ static void on_mqtt_event(void* handler_arg, esp_event_base_t base, int32_t even
         if (n > (int)COMMAND_MAX_LEN - 1) n = COMMAND_MAX_LEN - 1;
         memcpy(text, ev->data, n);
         text[n] = '\0';
-        command_received(text);
+        //command_received(text);
+        //distance_received(text);//---------------------------------------------------------------------------------------------------
+        bool isCommand = ev->topic_len == (int)strlen(g_command_topic) &&
+                         memcmp(ev->topic, g_command_topic, ev->topic_len) == 0;
+        if (isCommand) command_received(text);
+        else distance_received(text);
     } else if (event_id == MQTT_EVENT_ERROR) {
         Serial.println("[mqtt] eroare (broker inaccesibil? portul blocat de rețea?)");
     }
 }
 
 void mqtt_start(void) {
-    make_topic(g_command_topic, sizeof(g_command_topic), "commands");
-
+    make_topic(g_command_topic, sizeof(g_command_topic), "comanda");
+    make_topic(g_distance_topic, sizeof(g_distance_topic), "distance"); //--------------------------------------------------------------------------
     // client id unic pe broker: doi clienți cu același id se deconectează unul pe altul
     static char client_id[64];
     snprintf(client_id, sizeof(client_id), "%s-%s", STUDENT, DEVICE_ID);
