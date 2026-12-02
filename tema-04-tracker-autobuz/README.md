@@ -37,8 +37,10 @@ flowchart LR
     L -- "exchange cluj.vehicles" --> R
     R -- "poziții vehicule" --> J
     L -- "API REST: linii, stații" --> J
-    J <--> B
-    B <--> E
+    B -- "PRESSED" --> J
+    J  -- "START and Distances " --> B
+    E -- "PRESSED" --> B
+    B  -- "START and Distances " --> E
 ```
 
 ## Sursa de date

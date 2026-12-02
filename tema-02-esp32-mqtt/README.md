@@ -80,9 +80,9 @@ Scheletul schiței Arduino. Partea de comunicație este gata: Serial, Wi-Fi, sin
 |--------|------------|
 | `config.h` | rețeaua Wi-Fi, brokerul, `STUDENT`, `DEVICE_ID` (citit din adresa MAC), valorile inițiale (perioada, pragul, intervalul minim între sosiri) și `make_topic()`, care construiește numele topic-urilor |
 | `connection.h`, `connection.cpp` | gata implementate, nu trebuie modificate (echivalentul `MqttConnection` din tema 01): `wifi_connect()`, `time_sync()`, `epoch_ms()` (timestamp-ul), `mqtt_start()`, `mqtt_publish(kind, text)`; comenzile primite sunt trimise funcției `command_received(text)` |
-| `esp32_device.ino` | aici lucrați: `read_temperature()` (senzorul intern), descrierea celor trei taskuri, `command_received()` și `setup()`, cu `TODO 0` … `TODO 3` |
+| `esp32_tracker.ino` | aici lucrați: `read_temperature()` (senzorul intern), descrierea celor trei taskuri, `command_received()` și `setup()`, cu `TODO 0` … `TODO 3` |
 
-Deschideți `esp32_device.ino` în Arduino IDE (folderul și fișierul `.ino` au același nume, cum cere Arduino IDE). Setările plăcii sunt în [`exemple/README.md`](exemple/README.md#2-configurarea-arduino-ide).
+Deschideți `esp32_tracker.ino` în Arduino IDE (folderul și fișierul `.ino` au același nume, cum cere Arduino IDE). Setările plăcii sunt în [`exemple/README.md`](exemple/README.md#2-configurarea-arduino-ide).
 
 ### `start/business-service/`
 
