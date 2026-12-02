@@ -50,7 +50,7 @@ flowchart LR
  LED-ul folosit este de pe pinul 8 integrat in placa
  Butonul folosit este ce integart in placa de de BOOT de pe pinul 9
 
-## 5. Cum se rulează
+## 5. Cum se rulează toata structura (Aplicatie Java + ESP32)
 ##### Rulare Aplicate Java:
    1. se afiseaza doua searchbar uri, unul pt linii si altul pt statii disponibile
    2. se introduc linia dorita iar la selectarea ei se poate urma spre alegerea dintre statiile corespunzatoare linie
