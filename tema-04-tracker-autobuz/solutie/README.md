@@ -6,7 +6,7 @@ flowchart LR
     R(("RabbitMQ<br/>control.aut.utcluj.ro:11156"))
     J["Aplicație Java"]
     B(("Broker MQTT<br/>control.aut.utcluj.ro:11188"))
-    E["ESP32-C3 Super Mini<br/>(voi)"]
+    E["ESP32-C3 Super Mini"]
 
     L -- "exchange cluj.vehicles" --> R
     R -- "poziții vehicule" --> J
